@@ -1,0 +1,18 @@
+Hello Java File Handling!
+Name: Ali
+Age: 20
+Department: AI
+University: COMSATSName: Ahmed
+Age: 21
+CGPA: 3.51Student 1
+Name: Ali
+Age: 20
+----------------
+Student 2
+Name: Ahmed
+Age: 21
+----------------
+Student 3
+Name: Usman
+Age: 19
+----------------

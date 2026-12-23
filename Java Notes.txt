@@ -111,3 +111,91 @@ Integer a = new Integer(100); // Deprecated
 Prefer:
 Integer a = Integer.valueOf(100);
 
+------------------------------------
+use of equals to compare instance fileds
+code:
+
+import java.util.Objects;
+
+class Product {
+
+    private int productId;
+    private String productName;
+    private double price;
+    private String category;
+
+    Product(int productId, String productName,
+            double price, String category) {
+
+        this.productId = productId;
+        this.productName = productName;
+        this.price = price;
+        this.category = category;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj)
+            return true;
+
+        if (obj == null || getClass() != obj.getClass())
+            return false;
+
+        Product p = (Product) obj;
+
+        return productId == p.productId
+                && Objects.equals(productName, p.productName)
+                && Double.compare(price, p.price) == 0
+                && Objects.equals(category, p.category);
+    }
+}
+
+hashCode()
+Whenever you override equals(), you should also override hashCode() consistently.
+@Override
+public int hashCode() {
+    return Objects.hash(
+        productId,
+        productName,
+        price,
+        category
+    );
+}
+
+The hashCode contract
+1. If two objects are equal according to equals(), they must have the same
+ hash code.
+2. Two unequal objects can have the same hash code.
+3. The hash code should remain consistent while equality-relevant 
+information remains unchanged.
+Remember:
+equals() and hashCode() relationship
+Two objects are equal
+Their hash codes MUST be equal
+The reverse is not guaranteed: equal hash codes do not prove 
+objects are equal.
+--------------------------------------------------
+
+Local Class vs Anonymous Class
+Feature:Local Class	Anonymous Class
+Name:  Has a name	 No name
+Declaration:Separate class declaration	Declared with object creation
+Object creation:Separate statement	Same expression
+Multiple objects:Can create multiple objects	Usually created for immediate use
+Constructor:Can have constructor	Cannot declare constructor
+Methods	Can define additional methods	Can define additional methods
+Reusability	Easier to reuse within its scope	Usually for one-time use
+--------------------------
+Anonymous class
+Runnable r = new Runnable() {
+    public void run() {
+        System.out.println("Running");
+    }
+};
+--------------------------------
+Lambda expression
+Runnable r = () -> {
+    System.out.println("Running");
+};
+
